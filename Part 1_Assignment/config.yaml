@@ -1,0 +1,19 @@
+# Code Smell Detection Configuration
+# Set to true/false to enable/disable specific smell detectors
+
+smells:
+  long_method: true
+  god_class: true
+  duplicated_code: true
+  large_parameter_list: true
+  magic_numbers: true
+  feature_envy: true
+
+# Thresholds for detection sensitivity
+thresholds:
+  long_method_lines: 20          # Methods longer than this are flagged
+  god_class_methods: 10          # Classes with more methods than this are flagged
+  god_class_attributes: 8        # Classes with more attributes than this are flagged
+  large_parameter_list: 5        # Functions with more parameters than this are flagged
+  duplicated_code_min_lines: 5   # Minimum lines for duplicated code detection
+  feature_envy_ratio: 0.6        # Ratio of other-object usage vs self usage (0.6 = 60%)

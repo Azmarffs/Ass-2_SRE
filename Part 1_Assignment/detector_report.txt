@@ -1,0 +1,104 @@
+============================================================
+CODE SMELL DETECTION REPORT
+============================================================
+Active smell detectors: long_method, god_class, duplicated_code, large_parameter_list, magic_numbers, feature_envy
+Total smells detected: 14
+
+
+LONG METHOD (2 found)
+----------------------------------------
+File: app.py
+Lines: 78-165
+Severity: High
+Description: Method 'process_order' has 88 lines (threshold: 20)
+Suggestion: Break down into smaller, focused methods
+
+File: sample_external.py
+Lines: 25-81
+Severity: High
+Description: Method 'process_user_data' has 57 lines (threshold: 20)
+Suggestion: Break down into smaller, focused methods
+
+
+DUPLICATED CODE (2 found)
+----------------------------------------
+File: app.py
+Lines: 55-65
+Severity: Medium
+Description: Functions 'calculate_discount_a' and 'calculate_discount_b' contain similar code
+Suggestion: Extract common functionality into a shared method
+
+File: sample_external.py
+Lines: 83-94
+Severity: Medium
+Description: Functions 'calculate_discount_v1' and 'calculate_discount_v2' contain similar code
+Suggestion: Extract common functionality into a shared method
+
+
+LARGE PARAMETER LIST (3 found)
+----------------------------------------
+File: app.py
+Lines: 27-27
+Severity: Medium
+Description: Function 'register_user' has 11 parameters (threshold: 5)
+Suggestion: Use data classes, dictionaries, or objects to group related parameters
+
+File: sample_external.py
+Lines: 20-20
+Severity: Medium
+Description: Function 'connect_to_database' has 11 parameters (threshold: 5)
+Suggestion: Use data classes, dictionaries, or objects to group related parameters
+
+File: sample_external.py
+Lines: 25-25
+Severity: Medium
+Description: Function 'process_user_data' has 21 parameters (threshold: 5)
+Suggestion: Use data classes, dictionaries, or objects to group related parameters
+
+
+MAGIC NUMBERS (2 found)
+----------------------------------------
+File: app.py
+Lines: 111-111
+Severity: Low
+Description: Magic number '0.07' found on line 111
+Suggestion: Replace with named constants or configuration values
+
+File: app.py
+Lines: 61-61
+Severity: Low
+Description: Magic number '500' found on line 61
+Suggestion: Replace with named constants or configuration values
+
+
+FEATURE ENVY (5 found)
+----------------------------------------
+File: app.py
+Lines: 55-65
+Severity: Medium
+Description: Method 'calculate_discount_a' uses other objects more than self (100.0% other vs 0.0% self)
+Suggestion: Consider moving this method to the class it uses most
+
+File: app.py
+Lines: 67-76
+Severity: Medium
+Description: Method 'calculate_discount_b' uses other objects more than self (100.0% other vs 0.0% self)
+Suggestion: Consider moving this method to the class it uses most
+
+File: app.py
+Lines: 78-165
+Severity: Medium
+Description: Method 'process_order' uses other objects more than self (69.0% other vs 31.0% self)
+Suggestion: Consider moving this method to the class it uses most
+
+File: app.py
+Lines: 172-184
+Severity: Medium
+Description: Method 'summarize_order' uses other objects more than self (100.0% other vs 0.0% self)
+Suggestion: Consider moving this method to the class it uses most
+
+File: sample_external.py
+Lines: 133-145
+Severity: Medium
+Description: Method 'generate_user_report' uses other objects more than self (100.0% other vs 0.0% self)
+Suggestion: Consider moving this method to the class it uses most
